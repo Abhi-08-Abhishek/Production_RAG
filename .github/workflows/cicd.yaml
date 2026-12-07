@@ -34,7 +34,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Check Python Syntax
         run: |
@@ -59,7 +59,7 @@ jobs:
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
+          aws-region: ${{ secrets.ECR_REGION }}
 
       - name: Login to Amazon ECR
       
@@ -109,7 +109,7 @@ jobs:
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
+          aws-region: ${{ secrets.ECR_REGION }}
 
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
@@ -121,7 +121,7 @@ jobs:
       - name: Construct ECR Image URI
         id: image
         env:
-          AWS_REGION: ${{ secrets.AWS_REGION }}
+          AWS_REGION: ${{ secrets.ECR_REGION }}
           ECR_REPOSITORY: ${{ secrets.ECR_REPOSITORY_NAME }}
           IMAGE_TAG: ${{ github.sha }}
         run: |
@@ -160,8 +160,9 @@ jobs:
           AWS_REGION: ${{ secrets.AWS_REGION }}
           S3_BUCKET: ${{ secrets.S3_BUCKET }}
 
-          BEDROCK_EMBED_MODEL: ${{ secrets.BEDROCK_EMBED_MODEL }}
-          BEDROCK_CHAT_MODEL: ${{ secrets.BEDROCK_CHAT_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_EMBED_MODEL: ${{ secrets.GEMINI_EMBED_MODEL }}
+          GEMINI_CHAT_MODEL: ${{ secrets.GEMINI_CHAT_MODEL }}
           EMBED_DIM: ${{ secrets.EMBED_DIM }}
 
           PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
@@ -188,8 +189,9 @@ jobs:
             AWS_SECRET_ACCESS_KEY
             AWS_REGION
             S3_BUCKET
-            BEDROCK_EMBED_MODEL
-            BEDROCK_CHAT_MODEL
+            GEMINI_API_KEY
+            GEMINI_EMBED_MODEL
+            GEMINI_CHAT_MODEL
             EMBED_DIM
             PINECONE_API_KEY
             PINECONE_INDEX_NAME
@@ -237,9 +239,10 @@ jobs:
           AWS_DEFAULT_REGION: ${{ secrets.AWS_REGION }}
           S3_BUCKET: ${{ secrets.S3_BUCKET }}
 
-          # Bedrock
-          BEDROCK_EMBED_MODEL: ${{ secrets.BEDROCK_EMBED_MODEL }}
-          BEDROCK_CHAT_MODEL: ${{ secrets.BEDROCK_CHAT_MODEL }}
+          # Gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_EMBED_MODEL: ${{ secrets.GEMINI_EMBED_MODEL }}
+          GEMINI_CHAT_MODEL: ${{ secrets.GEMINI_CHAT_MODEL }}
           EMBED_DIM: ${{ secrets.EMBED_DIM }}
 
           # Pinecone
@@ -273,8 +276,9 @@ jobs:
             -e AWS_REGION \
             -e AWS_DEFAULT_REGION \
             -e S3_BUCKET \
-            -e BEDROCK_EMBED_MODEL \
-            -e BEDROCK_CHAT_MODEL \
+            -e GEMINI_API_KEY \
+            -e GEMINI_EMBED_MODEL \
+            -e GEMINI_CHAT_MODEL \
             -e EMBED_DIM \
             -e PINECONE_API_KEY \
             -e PINECONE_INDEX_NAME \
@@ -313,7 +317,7 @@ jobs:
           curl --fail --silent --show-error \
             --retry 5 \
             --retry-delay 3 \
-            http://127.0.0.1:8000/ \
+            http://127.0.0.1:8000/health/ready \
             > /dev/null
 
           echo "Atlas Enterprise AI deployed successfully"
