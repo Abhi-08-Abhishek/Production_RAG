@@ -3,6 +3,7 @@ uvicorn[standard]
 jinja2
 pydantic-settings
 boto3
+google-genai>=3.5.0
 psycopg[binary,pool]
 pypdf
 python-docx

@@ -42,7 +42,7 @@ class Feedback(BaseModel):
 
 @app.get('/',response_class=HTMLResponse)
 def home(request:Request):
-    return templates.TemplateResponse('index.html',{'request':request,'region':settings().aws_region,
+    return templates.TemplateResponse(request,'index.html',{'region':settings().aws_region,
         'mode':'single-workspace demo'})
 
 
